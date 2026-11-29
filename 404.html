@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="i18n-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 — Imane El Gaouz</title>
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+        if (localStorage.getItem('lang') === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
+      } catch (e) {}
+      setTimeout(function () { d.classList.remove('i18n-loading'); }, 2500);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+  <!-- Absolute paths: the 404 page can be served from any URL depth -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <script type="module">
+    import { initI18n } from '/assets/js/i18n.js';
+    initI18n();
+  </script>
+  <style>html.i18n-loading main { opacity: 0; } main { transition: opacity .25s; }</style>
+</head>
+<body>
+  <main class="not-found">
+    <div>
+      <p class="code" aria-hidden="true">404</p>
+      <h1 data-i18n="notFound.title"></h1>
+      <p data-i18n="notFound.text"></p>
+      <a class="btn btn-primary" href="/"><span data-i18n="notFound.back"></span></a>
+    </div>
+  </main>
+</body>
+</html>

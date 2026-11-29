@@ -1,0 +1,13 @@
+{
+  "name": "Imane El Gaouz",
+  "email": "elgaouzimane@gmail.com",
+  "github": "https://github.com/elgaouz",
+  "linkedin": "https://www.linkedin.com/in/imane-elgaouz",
+  "siteUrl": "https://elgaouz.github.io/",
+  "cv": {
+    "fr": "assets/cv/CV_Imane_ElGaouz_FR.pdf",
+    "en": "assets/cv/CV_Imane_ElGaouz_EN.pdf",
+    "ar": "assets/cv/CV_Imane_ElGaouz_FR.pdf"
+  },
+  "formspreeEndpoint": "https://formspree.io/f/YOUR_FORM_ID"
+}

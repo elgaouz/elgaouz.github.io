@@ -1,0 +1,27 @@
+[
+  {
+    "id": "prog",
+    "icon": "code",
+    "items": ["Python", "NumPy", "SciPy", "Pandas", "BeautifulSoup", "OpenCV", "Dlib", "Java", "Spring Boot", "C", "R", "SQL", "Scala", "HTML / CSS"]
+  },
+  {
+    "id": "ai",
+    "icon": "brain",
+    "items": ["@supervised", "@unsupervised", "@cnn", "@genai", "NLP", "LLM", "RAG", "LangChain", "Hugging Face"]
+  },
+  {
+    "id": "de",
+    "icon": "database",
+    "items": ["Airflow", "dbt", "Talend", "SSIS", "PostgreSQL", "SQL Server", "Snowflake", "NoSQL", "PySpark", "Spark", "Hadoop", "NLTK", "spaCy", "Power BI"]
+  },
+  {
+    "id": "stats",
+    "icon": "sigma",
+    "items": ["@inference", "@regression", "@timeseries", "@graphs", "@lp", "@ilp"]
+  },
+  {
+    "id": "tools",
+    "icon": "tool",
+    "items": ["Git / GitHub", "Docker", "Postman", "Odoo", "@cloud", "Agile / Scrum", "LaTeX"]
+  }
+]

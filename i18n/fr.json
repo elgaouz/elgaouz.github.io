@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "title": "Imane El Gaouz — Data Scientist & Data Engineer",
+    "description": "Portfolio d'Imane El Gaouz, ingénieure Data & Software (INSEA) : IA générative, RAG, machine learning, data engineering et BI."
+  },
+  "a11y": {
+    "skip": "Aller au contenu",
+    "mainNav": "Navigation principale",
+    "lang": "Choisir la langue",
+    "toggleTheme": "Basculer entre thème clair et sombre",
+    "menu": "Ouvrir ou fermer le menu",
+    "backToTop": "Retour en haut",
+    "copyEmail": "Copier l'adresse e-mail",
+    "home": "Accueil",
+    "github": "Profil GitHub",
+    "linkedin": "Profil LinkedIn",
+    "email": "Envoyer un e-mail"
+  },
+  "nav": {
+    "about": "À propos",
+    "experience": "Expériences",
+    "projects": "Projets",
+    "skills": "Compétences",
+    "education": "Formation",
+    "certifications": "Certifications",
+    "contact": "Contact"
+  },
+  "hero": {
+    "available": "Disponible pour de nouvelles opportunités",
+    "greeting": "Bonjour, je suis",
+    "roles": [
+      "Data Scientist",
+      "Data Engineer",
+      "Ingénieure IA"
+    ],
+    "rolesLabel": "Data Scientist, Data Engineer et Ingénieure IA",
+    "tagline": "Ingénieure Data & Software Engineering (INSEA). Je conçois des modèles d'IA et des pipelines de données qui transforment la donnée brute en décisions.",
+    "cv": "Télécharger le CV",
+    "contact": "Me contacter",
+    "photoAlt": "Portrait d'Imane El Gaouz"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Transformer les données en décisions",
+    "p1": "Ingénieure passionnée par l'intelligence artificielle et le machine learning, je m'intéresse particulièrement à la conception de modèles et à l'exploitation des données.",
+    "p2": "Compétente en Python et SQL, j'ai travaillé sur des systèmes RAG d'IA générative comme sur des plateformes décisionnelles complètes : ETL, datamarts et tableaux de bord Power BI.",
+    "p3": "Je cherche à développer des solutions basées sur l'IA et à produire des insights directement utiles à la prise de décision.",
+    "stats": {
+      "kpis": "KPIs définis",
+      "datamarts": "Datamarts conçus",
+      "certs": "Certifications IBM",
+      "internships": "Stages techniques"
+    },
+    "languagesTitle": "Langues",
+    "languages": {
+      "fr": "Français",
+      "frLevel": "Courant",
+      "en": "Anglais",
+      "enLevel": "Professionnel",
+      "ar": "Arabe",
+      "arLevel": "Langue maternelle"
+    }
+  },
+  "experience": {
+    "eyebrow": "Parcours",
+    "title": "Expériences professionnelles",
+    "items": {
+      "maroclear": {
+        "role": "Stagiaire Data Engineer",
+        "org": "Maroclear",
+        "place": "Casablanca, Maroc",
+        "period": "Févr. 2025 — Août 2025",
+        "bullets": [
+          "KPIs et analyse : ateliers avec les équipes métiers pour identifier, formaliser et structurer 14 indicateurs de performance couvrant les activités clés de Maroclear.",
+          "Datamarts : conception et alimentation de 3 datamarts décisionnels (étoile, flocon, constellation) pour le suivi des données transactionnelles et opérationnelles.",
+          "ETL : développement de flux automatisés sous Talend et SQL Server pour l'intégration, la transformation et la mise à jour des données.",
+          "Power BI : création d'un tableau de bord interactif de 4 pages pour le suivi et l'analyse des KPIs.",
+          "ML : proposition d'une approche de machine learning pour mesurer l'impact des indicateurs macroéconomiques sur les volumes d'opérations."
+        ]
+      },
+      "adii": {
+        "role": "Stagiaire RAG / IA générative",
+        "org": "Administration des Douanes et Impôts Indirects (ADII)",
+        "place": "Rabat, Maroc",
+        "period": "Juil. 2024 — Sept. 2024",
+        "bullets": [
+          "RAG : conception d'un système de recherche documentaire, d'abord en RAG naïf puis amélioré par un prétraitement, avec les embeddings Hugging Face et la base vectorielle ChromaDB via LangChain.",
+          "Interface : développement d'une interface Streamlit pour interroger la base de connaissances et gérer les flux de recherche."
+        ]
+      },
+      "depf": {
+        "role": "Stage de découverte",
+        "org": "Ministère de l'Économie et des Finances (DEPF)",
+        "place": "Rabat, Maroc",
+        "period": "Juil. 2023 — Août 2023",
+        "bullets": [
+          "Observation du rôle des différentes divisions dans la prise de décisions économiques et financières."
+        ]
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Réalisations",
+    "title": "Projets sélectionnés",
+    "lead": "Une sélection de projets en IA, data engineering et business intelligence.",
+    "filters": {
+      "all": "Tous",
+      "ai": "IA / ML",
+      "de": "Data Engineering",
+      "bi": "BI"
+    },
+    "code": "Code",
+    "demo": "Démo",
+    "items": {
+      "maroclear": {
+        "title": "Plateforme décisionnelle Maroclear",
+        "desc": "Chaîne décisionnelle de bout en bout : 14 KPIs, 3 datamarts (étoile, flocon, constellation), flux ETL Talend et dashboard Power BI de 4 pages."
+      },
+      "rag": {
+        "title": "Assistant documentaire RAG",
+        "desc": "Recherche documentaire en langage naturel : RAG naïf puis amélioré, embeddings Hugging Face, ChromaDB, LangChain et interface Streamlit."
+      },
+      "ml": {
+        "title": "Analyse ML : macroéconomie × volumes",
+        "desc": "Approche de machine learning pour mesurer l'impact des indicateurs macroéconomiques sur les volumes d'opérations traités."
+      },
+      "euler": {
+        "title": "Project Euler",
+        "desc": "Résolution de problèmes mathématiques et algorithmiques de la plateforme Project Euler, en Python."
+      }
+    }
+  },
+  "skills": {
+    "eyebrow": "Expertise",
+    "title": "Compétences",
+    "cats": {
+      "prog": "Programmation & Informatique",
+      "ai": "IA & Machine Learning",
+      "de": "Data Engineering & BI",
+      "stats": "Statistiques & Mathématiques",
+      "tools": "Outils & Méthodes"
+    },
+    "t": {
+      "supervised": "ML supervisé",
+      "unsupervised": "ML non supervisé",
+      "cnn": "Deep Learning (CNN)",
+      "genai": "IA générative",
+      "inference": "Inférence statistique",
+      "regression": "Régression",
+      "timeseries": "Séries temporelles",
+      "graphs": "Théorie des graphes",
+      "lp": "Programmation linéaire",
+      "ilp": "Programmation en nombres entiers",
+      "cloud": "Cloud Computing"
+    }
+  },
+  "education": {
+    "eyebrow": "Formation",
+    "title": "Diplômes et formations",
+    "items": {
+      "insea": {
+        "degree": "Diplôme d'ingénieur en Data and Software Engineering",
+        "school": "Institut National de Statistique et d'Économie Appliquée (INSEA), Rabat",
+        "period": "2022 — 2025"
+      },
+      "cpge": {
+        "degree": "Classes préparatoires aux grandes écoles (MPSI — MP)",
+        "school": "Lycée Mohammed VI, Kénitra",
+        "period": "2020 — 2022"
+      },
+      "bac": {
+        "degree": "Baccalauréat Sciences Mathématiques A, mention Très Bien",
+        "school": "Lycée El Mansour Dahbi, Sidi Kacem",
+        "period": "2019 — 2020"
+      }
+    }
+  },
+  "certifications": {
+    "eyebrow": "Certifications",
+    "title": "Certifications",
+    "verify": "Vérifier",
+    "items": {
+      "spfx": {
+        "title": "Advanced SPFx & Power Platform: SharePoint Mastery",
+        "date": "Octobre 2026"
+      },
+      "copilot": {
+        "title": "Microsoft Copilot for Power BI: AI-Powered Report Insights",
+        "date": "Novembre 2025"
+      },
+      "nosql": {
+        "title": "Introduction to NoSQL Databases",
+        "date": "Novembre 2025"
+      }
+    }
+  },
+  "interests": {
+    "eyebrow": "En dehors du code",
+    "title": "Centres d'intérêt",
+    "items": {
+      "sport": {
+        "title": "Sport",
+        "desc": "Basket-ball et volley-ball : esprit d'équipe et persévérance."
+      },
+      "euler": {
+        "title": "Project Euler",
+        "desc": "Résolution de problèmes mathématiques et algorithmiques."
+      },
+      "clubs": {
+        "title": "Vie associative",
+        "desc": "Clubs Innovation Edge, Golden Mean et Charity."
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Travaillons ensemble",
+    "lead": "Un poste, un stage ou un projet data ou IA ? Je réponds avec plaisir.",
+    "emailLabel": "E-mail",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "copied": "Adresse e-mail copiée !",
+    "form": {
+      "eyebrow": "Contact",
+      "title": "Envoyez-moi un message",
+      "name": "Nom",
+      "email": "E-mail",
+      "message": "Message",
+      "send": "Envoyer le message",
+      "sendShort": "Envoyer",
+      "sentShort": "Envoyé !",
+      "sent": "Merci ! Votre message a bien été envoyé.",
+      "error": "Une erreur est survenue. Écrivez-moi directement par e-mail.",
+      "fallback": "Ouverture de votre messagerie…"
+    }
+  },
+  "footer": {
+    "built": "Conçu et développé avec ♥ par Imane El Gaouz",
+    "rights": "Tous droits réservés.",
+    "tagline": "Data Scientist & Data Engineer. Je transforme la donnée brute en modèles d'IA et en décisions.",
+    "navTitle": "Navigation",
+    "contactTitle": "Restons en contact"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  }
+}
