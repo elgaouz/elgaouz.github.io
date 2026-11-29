@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Design tokens — the ONLY place where colors are defined.
+   Light theme is the default; dark theme overrides via [data-theme="dark"].
+   ========================================================================== */
+
+:root {
+  /* Categorical accents (cool, harmonised with the primary blue) */
+  --cat-1: #4D7DFF;
+  --cat-2: #38BDF8;
+  --cat-3: #818CF8;
+  --cat-4: #A78BFA;
+  --cat-5: #7A9DFF;
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", var(--font-sans);
+  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* Fluid type scale */
+  --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+  --fs-sm: clamp(0.875rem, 0.85rem + 0.15vw, 0.95rem);
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --fs-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  --fs-3xl: clamp(2.5rem, 1.6rem + 4vw, 4.6rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(4rem, 3rem + 5vw, 7rem);
+
+  /* Shapes */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --container: 1180px;
+  --header-h: 72px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.6s;
+}
+
+/* Palette inspired by freefrontend.com — neutral grays + blue accent */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #FAFAFA;
+  --color-bg-alt: #F4F4F6;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F0F0F3;
+  --color-text: #0A0A0A;
+  --color-text-muted: #6B6B70;
+  --color-border: #E7E7EA;
+  --color-border-strong: #D4D4D8;
+  --color-primary: #3B6BF0;
+  --color-primary-hover: #2F59D6;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: rgba(77, 125, 255, 0.12);
+  --color-accent: #4D7DFF;
+  --color-accent-text: #3B6BF0;
+  --color-success: #16A34A;
+  --color-header-bg: rgba(250, 250, 250, 0.8);
+  --color-overlay: rgba(15, 15, 20, 0.42);
+  --color-glow: rgba(77, 125, 255, 0.14);
+  --canvas-rgb: 77, 125, 255;
+  /* Hero halftone animation (light): purple with a shine */
+  --hero-c1: #9B4DE0;
+  --hero-c2: #9B4DE0;
+  --hero-glow: rgba(155, 77, 224, 0.75);
+  --gradient: linear-gradient(135deg, #3B6BF0, #7A9DFF);
+  --gradient-soft: radial-gradient(60% 60% at 50% 0%, rgba(77, 125, 255, 0.08), transparent 70%);
+  --shadow-sm: 0 1px 2px rgba(15, 15, 20, 0.04);
+  --shadow: 0 4px 20px rgba(15, 15, 20, 0.06);
+  --shadow-lg: 0 24px 48px -12px rgba(15, 15, 20, 0.14);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Slate palette */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cad5e2;
+  --color-slate-400: #90a1b9;
+  --color-slate-500: #62748e;
+  --color-slate-600: #45556c;
+  --color-slate-700: #314158;
+  --color-slate-800: #1d293d;
+  --color-slate-900: #0f172b;
+  --color-slate-950: #020618;
+
+  --color-bg: var(--color-slate-950);
+  --color-bg-alt: #060c20;
+  --color-surface: var(--color-slate-900);
+  --color-surface-2: var(--color-slate-800);
+  --color-text: var(--color-slate-50);
+  --color-text-muted: var(--color-slate-400);
+  --color-border: var(--color-slate-800);
+  --color-border-strong: var(--color-slate-700);
+  --color-primary: #4D7DFF;
+  --color-primary-hover: #7A9DFF;
+  --color-on-primary: #FFFFFF;
+  --color-primary-soft: rgba(77, 125, 255, 0.2);
+  --color-accent: #7A9DFF;
+  --color-accent-text: #7A9DFF;
+  --color-success: #22C55E;
+  --color-header-bg: rgba(2, 6, 24, 0.72);
+  --color-overlay: rgba(2, 6, 24, 0.75);
+  --color-glow: rgba(77, 125, 255, 0.2);
+  --canvas-rgb: 77, 125, 255;
+  --hero-c1: ;
+  --hero-c2: ;
+  --hero-glow: ;
+  --gradient: linear-gradient(135deg, #4D7DFF, #9DB6FF);
+  --gradient-soft: radial-gradient(60% 60% at 50% 0%, rgba(77, 125, 255, 0.1), transparent 70%);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+}

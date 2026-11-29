@@ -1,0 +1,5 @@
+[
+  { "id": "maroclear", "logo": "assets/img/logos/maroclear.svg", "logoAlt": "Maroclear", "tags": ["Talend", "SQL Server", "SSMS", "Power BI"] },
+  { "id": "adii", "logo": "assets/img/logos/adii.jpg", "logoAlt": "ADII", "tags": ["LangChain", "Hugging Face", "ChromaDB", "NLP", "LLM", "Streamlit", "Python"] },
+  { "id": "depf", "logo": "assets/img/logos/depf.png", "logoAlt": "DEPF", "tags": [] }
+]
