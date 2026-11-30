@@ -12,10 +12,12 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip; /* decorative glows / slide-in animations must never widen the page */
 }
 
 body {
   min-height: 100vh;
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: 1.65;

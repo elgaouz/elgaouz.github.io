@@ -116,6 +116,10 @@
 .js .stats-grid .reveal { transform: translateY(30px) scale(.9); }
 .js .contact-form.reveal { transform: translateX(40px); }
 .js .contact-list.reveal { transform: translateX(-40px); }
+/* RTL: the columns are mirrored, so the slide-in directions are too */
+[dir="rtl"].js .about-text .reveal:not(.is-visible),
+[dir="rtl"].js .contact-list.reveal:not(.is-visible) { transform: translateX(40px); }
+[dir="rtl"].js .contact-form.reveal:not(.is-visible) { transform: translateX(-40px); }
 .js .about-text .reveal.is-visible,
 .js .stats-grid .reveal.is-visible,
 .js .contact-form.reveal.is-visible,

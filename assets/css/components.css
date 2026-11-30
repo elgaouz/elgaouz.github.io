@@ -1028,6 +1028,11 @@
   pointer-events: none;
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
+/* One column on small screens: the cluster is full width, so the glow must not
+   reach past the page edges (it caused a horizontal scrollbar). */
+@media (max-width: 899px) {
+  .sk-cluster::before { inset: -2.5rem 0; }
+}
 .sk-cluster:hover::before { opacity: 1; transform: scale(1.08); }
 
 /* ---------- Hero name: "text reveal" typography (no background) ---------- */
