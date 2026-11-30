@@ -123,10 +123,30 @@ All design tokens live in `assets/css/tokens.css`:
 
 ### Contact form
 
-By default, the form falls back to the visitor's email client through `mailto:`. To receive messages directly:
+By default, the form falls back to the visitor's email client through `mailto:`. To receive messages directly by email:
 
-1. Create a free form on [Formspree](https://formspree.io).
-2. Replace `YOUR_FORM_ID` in `data/profile.json` with your form ID.
+1. Create a free form on [Formspree](https://formspree.io) with the address that should receive the messages.
+2. Replace `YOUR_FORM_ID` in `data/profile.json` with your form ID. Only an `https://formspree.io/f/<id>` URL is accepted; anything else falls back to `mailto:`.
+3. In the Formspree dashboard (**Settings**):
+   - **Restrict to domain:** `elgaouz.github.io`, so the form ID cannot be reused from another site.
+   - Keep **spam filtering** on (and enable reCAPTCHA or Turnstile if spam still gets through).
+   - Leave the **`_gotcha` honeypot** handling on (it is on by default).
+
+Your email address is never sent to the browser in the request; Formspree forwards the message to you. The form's protections:
+
+| Layer | What it does |
+|---|---|
+| Honeypot (`_gotcha`) | A hidden field that only bots fill in. The submission is silently dropped. |
+| Time trap | Submissions made less than 3 seconds after the page loads are treated as bots. |
+| Validation | Trimmed fields, control characters removed, line breaks removed from name and email, length limits (name 2–80, email ≤ 254, message 10–4000), email format check. |
+| Cooldown | One message per minute per browser. |
+| Safe request | JSON over HTTPS, no cookies (`credentials: 'omit'`), 15 s timeout, double-submit blocked. |
+| Content-Security-Policy | Set in `index.html`. Data may only be sent to `formspree.io`; scripts only from the site and jsDelivr. |
+| Subresource Integrity | GSAP and Font Awesome are pinned by hash, so a tampered CDN file is refused. |
+
+The client-side checks stop casual bots and mistakes; Formspree's domain restriction and spam filtering are what protect the inbox on the server side.
+
+> If you edit the small inline `<script>` in the `<head>` of `index.html`, its `sha256` hash in the Content-Security-Policy must be updated, otherwise the browser will block it.
 
 ## Deployment (GitHub Pages)
 

@@ -82,30 +82,70 @@ function initContact() {
   });
 
   const form = document.getElementById('contact-form');
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const endpoint = profile?.formspreeEndpoint || '';
+  if (!form) return;
+  const shownAt = Date.now();
+  let sending = false;
 
-    // No Formspree endpoint configured yet → fall back to the mail client
-    if (!endpoint || endpoint.includes('YOUR_FORM_ID')) {
-      const subject = encodeURIComponent(`Portfolio — ${data.get('name')}`);
-      const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`);
-      toast(t('contact.form.fallback'));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    if (!form.reportValidity()) return;
+
+    const raw = new FormData(form);
+    const btn = form.querySelector('[type="submit"]');
+
+    // Bot traps: honeypot filled, or form sent faster than a person can type.
+    // Pretend it worked so the bot learns nothing, but send nothing.
+    if (raw.get('_gotcha') || Date.now() - shownAt < FORM_MIN_FILL_MS) {
       await playSendPlane();
+      form.reset();
+      toast(t('contact.form.sent'));
       setTimeout(resetSendPlane, 2500);
-      location.href = `mailto:${profile?.email}?subject=${subject}&body=${body}`;
       return;
     }
 
-    const btn = form.querySelector('[type="submit"]');
+    const msg = cleanMessage(raw);
+    if (!msg) { toast(t('contact.form.invalid')); return; }
+
+    const wait = cooldownLeft();
+    if (wait > 0) { toast(t('contact.form.wait').replace('{s}', Math.ceil(wait / 1000))); return; }
+
+    const endpoint = safeEndpoint(profile?.formspreeEndpoint);
+
+    // No valid Formspree endpoint yet → fall back to the visitor's mail client
+    if (!endpoint) {
+      const subject = encodeURIComponent(`Portfolio — ${msg.name}`);
+      const body = encodeURIComponent(`${msg.message}\n\n— ${msg.name} (${msg.email})`);
+      toast(t('contact.form.fallback'));
+      await playSendPlane();
+      setTimeout(resetSendPlane, 2500);
+      location.href = `mailto:${encodeURIComponent(profile?.email || '')}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    sending = true;
     btn.disabled = true;
     const anim = playSendPlane();
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), FORM_TIMEOUT_MS);
     try {
-      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(res.statusText);
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: msg.name,
+          email: msg.email,
+          message: msg.message,
+          _replyto: msg.email,
+          _subject: `Portfolio — ${msg.name}`,
+        }),
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin',
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error(String(res.status));
       await anim;
+      startCooldown();
       form.reset();
       toast(t('contact.form.sent'));
       setTimeout(resetSendPlane, 2500);
@@ -113,9 +153,51 @@ function initContact() {
       resetSendPlane();
       toast(t('contact.form.error'));
     } finally {
+      clearTimeout(timer);
+      sending = false;
       btn.disabled = false;
     }
   });
+}
+
+/* ---------- Contact form safety helpers ---------- */
+const FORM_MIN_FILL_MS = 3000;      // faster than this = almost certainly a bot
+const FORM_TIMEOUT_MS = 15000;      // abort the request if the service hangs
+const FORM_COOLDOWN_MS = 60000;     // one message per minute per browser
+const FORM_LIMITS = { name: [2, 80], email: [6, 254], message: [10, 4000] };
+const EMAIL_RE = /^[^\s@<>()[\]\,;:"]+@[^\s@<>()[\]\,;:"]+\.[a-z]{2,}$/i;
+// eslint-disable-next-line no-control-regex
+const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+/** Only accept an HTTPS Formspree form URL; anything else means "not configured". */
+function safeEndpoint(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname === 'formspree.io' && /^\/f\/[A-Za-z0-9]{6,}$/.test(u.pathname)
+      ? u.href : '';
+  } catch { return ''; }
+}
+
+/** Trim, strip control characters, check lengths and email format. Returns null if invalid. */
+function cleanMessage(data) {
+  const oneLine = (v) => String(v || '').replace(CTRL_RE, '').replace(/[\r\n]+/g, ' ').trim();
+  const out = {
+    name: oneLine(data.get('name')),
+    email: oneLine(data.get('email')).toLowerCase(),
+    message: String(data.get('message') || '').replace(CTRL_RE, '').replace(/\r\n?/g, '\n').trim(),
+  };
+  for (const [k, [min, max]] of Object.entries(FORM_LIMITS)) {
+    if (out[k].length < min || out[k].length > max) return null;
+  }
+  return EMAIL_RE.test(out.email) ? out : null;
+}
+
+function cooldownLeft() {
+  try { return Math.max(0, Number(localStorage.getItem('contactSentAt') || 0) + FORM_COOLDOWN_MS - Date.now()); }
+  catch { return 0; }
+}
+function startCooldown() {
+  try { localStorage.setItem('contactSentAt', String(Date.now())); } catch { /* private mode */ }
 }
 
 /* ---------- Boot ---------- */

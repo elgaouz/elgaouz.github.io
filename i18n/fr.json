@@ -231,7 +231,9 @@
       "sentShort": "Envoyé !",
       "sent": "Merci ! Votre message a bien été envoyé.",
       "error": "Une erreur est survenue. Écrivez-moi directement par e-mail.",
-      "fallback": "Ouverture de votre messagerie…"
+      "fallback": "Ouverture de votre messagerie…",
+      "invalid": "Vérifiez vos informations : nom (2 à 80 caractères), e-mail valide et message (10 à 4000 caractères).",
+      "wait": "Message déjà envoyé. Merci de patienter {s} s avant d'en envoyer un autre."
     }
   },
   "footer": {

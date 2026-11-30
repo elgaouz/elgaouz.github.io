@@ -1810,3 +1810,14 @@
 .sb-plane-path { fill: var(--color-on-primary); transition: fill .15s ease; }
 .sb-plane-path.is-flying { fill: var(--color-primary); }
 .sb-plane-path.is-tick { fill: var(--color-on-primary); }
+
+/* Contact form honeypot: off-screen, never shown to people or screen readers */
+.contact-form .hp {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}

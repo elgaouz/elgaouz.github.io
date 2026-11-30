@@ -231,7 +231,9 @@
       "sentShort": "Sent!",
       "sent": "Thank you! Your message has been sent.",
       "error": "Something went wrong. Please email me directly.",
-      "fallback": "Opening your email app…"
+      "fallback": "Opening your email app…",
+      "invalid": "Please check your details: name (2–80 characters), a valid email and a message (10–4000 characters).",
+      "wait": "Message already sent. Please wait {s}s before sending another one."
     }
   },
   "footer": {
