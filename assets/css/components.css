@@ -1044,6 +1044,13 @@
 }
 
 /* ---------- Hero shuffle on hover (letters spin through symbols) ---------- */
+html[lang="ar"] .text-reveal {
+  font-family: var(--font-ar);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
 .sh-word { white-space: nowrap; cursor: default; }
 .sh-ch {
   border-radius: 4px;

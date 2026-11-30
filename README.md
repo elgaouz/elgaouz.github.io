@@ -146,7 +146,7 @@ Your email address is never sent to the browser in the request; Formspree forwar
 
 The client-side checks stop casual bots and mistakes; Formspree's domain restriction and spam filtering are what protect the inbox on the server side.
 
-> If you edit the small inline `<script>` in the `<head>` of `index.html`, its `sha256` hash in the Content-Security-Policy must be updated, otherwise the browser will block it.
+> If you edit the small inline `<script>` in the `<head>` of `index.html`, its two `sha256` hashes in the Content-Security-Policy (one for LF, one for CRLF line endings) must be updated, otherwise the browser will block it.
 
 ## Deployment (GitHub Pages)
 

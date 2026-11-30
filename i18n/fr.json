@@ -28,6 +28,7 @@
   "hero": {
     "available": "Disponible pour de nouvelles opportunités",
     "greeting": "Bonjour, je suis",
+    "name": "Imane El Gaouz",
     "roles": [
       "Data Scientist",
       "Data Engineer",

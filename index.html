@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Security: only the listed origins may run scripts, load assets or receive form data.
-       If you edit the inline theme script below, update its sha256 hash here. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUPlXhw72LbOI9njj5RjTTsJicFrDncufiE5hXe/3hI=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+       If you edit the inline theme script below, update both sha256 hashes here (LF and CRLF line endings). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bUPlXhw72LbOI9njj5RjTTsJicFrDncufiE5hXe/3hI=' 'sha256-YPhtpCJlA0abKM6Pvpx5VwXPvrZbYjLHTU4RM1RcZdo=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Imane El Gaouz — Data Scientist & Data Engineer</title>
   <meta name="description" content="Portfolio d'Imane El Gaouz, ingénieure Data & Software (INSEA) : IA générative, RAG, machine learning, data engineering et BI.">
@@ -75,6 +75,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Imane El Gaouz",
+    "alternateName": "إيمان الكوز",
     "jobTitle": "Data Scientist",
     "url": "https://elgaouz.github.io/",
     "image": "https://elgaouz.github.io/assets/img/profile.webp",
@@ -128,7 +129,7 @@
     <div class="container header-inner">
 
       <a href="#top" class="logo" data-i18n-attr="aria-label:a11y.home" aria-label="Accueil">
-        <span class="logo-text">Imane El Gaouz</span>
+        <span class="logo-text" data-i18n="hero.name">Imane El Gaouz</span>
       </a>
 
       <nav id="primary-nav" class="nav" data-i18n-attr="aria-label:a11y.mainNav">
@@ -168,7 +169,7 @@
         <div class="hero-text">
           <p class="badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.available"></span></p>
           <p class="hero-greeting" data-i18n="hero.greeting"></p>
-          <h1 class="hero-name text-reveal">Imane El Gaouz</h1>
+          <h1 class="hero-name text-reveal" data-i18n="hero.name">Imane El Gaouz</h1>
           <p class="hero-role">
             <span class="sr-only" data-i18n="hero.rolesLabel"></span>
             <span class="typed" id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
@@ -486,7 +487,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#top" class="logo" data-i18n-attr="aria-label:a11y.home">
-            <span class="footer-logo-text">Imane El Gaouz</span>
+            <span class="footer-logo-text" data-i18n="hero.name">Imane El Gaouz</span>
           </a>
           <p class="footer-tagline" data-i18n="footer.tagline"></p>
           <p class="badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.available"></span></p>
@@ -525,7 +526,7 @@
       <canvas class="footer-ascii" id="footer-ascii" aria-hidden="true"></canvas>
 
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Imane El Gaouz. <span data-i18n="footer.rights"></span></p>
+        <p>© <span id="year">2026</span> <span data-i18n="hero.name">Imane El Gaouz</span>. <span data-i18n="footer.rights"></span></p>
         <p data-i18n="footer.built"></p>
       </div>
     </div>
