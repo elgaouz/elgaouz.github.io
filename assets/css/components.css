@@ -1814,6 +1814,13 @@ html[lang="ar"] .text-reveal {
 .sb-txt { font-family: var(--font-display); font-weight: 700; font-size: 70px; letter-spacing: .02em; }
 .sb-txt--send { fill: var(--color-on-primary); }
 .sb-txt--sent { fill: var(--color-primary); }
+/* Arabic: the text runs right-to-left, so "start" would grow leftwards over the plane.
+   Anchoring on "end" keeps its left edge at x, beside the plane, as in LTR. */
+html[lang="ar"] .sb-txt {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  text-anchor: end;
+}
 .sb-plane-path { fill: var(--color-on-primary); transition: fill .15s ease; }
 .sb-plane-path.is-flying { fill: var(--color-primary); }
 .sb-plane-path.is-tick { fill: var(--color-on-primary); }
