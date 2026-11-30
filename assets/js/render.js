@@ -6,7 +6,7 @@
 const DATA = new URL('../../data/', import.meta.url);
 
 async function getJSON(name) {
-  const res = await fetch(new URL(`${name}.json`, DATA));
+  const res = await fetch(new URL(`${name}.json`, DATA), { cache: 'no-cache' });
   if (!res.ok) throw new Error(`render: cannot load ${name}.json`);
   return res.json();
 }

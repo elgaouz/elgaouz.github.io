@@ -33,7 +33,7 @@ function detect() {
 
 async function load(lang) {
   if (!cache.has(lang)) {
-    const res = await fetch(new URL(`${lang}.json`, BASE));
+    const res = await fetch(new URL(`${lang}.json`, BASE), { cache: 'no-cache' });
     if (!res.ok) throw new Error(`i18n: cannot load ${lang}.json (${res.status})`);
     cache.set(lang, await res.json());
   }
