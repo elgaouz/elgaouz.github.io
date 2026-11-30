@@ -2,7 +2,11 @@
  * Footer background: the full name drawn as a scrambling ASCII grid
  * that the pointer pushes away (springs back into place).
  */
-const NAME = 'EL GAOUZ Imane';
+import { t, getLang } from './i18n.js';
+
+const FALLBACK_NAME = 'EL GAOUZ Imane';
+// Arial covers Latin and Arabic on most systems; IBM Plex Sans Arabic is loaded by the page
+const FONTS = { ar: '"IBM Plex Sans Arabic", Arial, sans-serif', other: 'Arial, Helvetica, sans-serif' };
 const ASCII = '.:+*#%@0369';
 const THRESHOLD = 0.5;
 const PUSH_RADIUS = 5, PUSH_FORCE = 30, SPRING = 0.025, DAMPING = 0.5;
@@ -29,6 +33,7 @@ export function initFooterAscii() {
     size = W < 768 ? 3 : 6;
     step = size + (W < 768 ? 1 : 2);
     cols = Math.floor(W / step); rows = Math.floor(H / step);
+    if (!cols || !rows) return; // not laid out yet
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     colors();
@@ -40,12 +45,24 @@ export function initFooterAscii() {
     sc.fillStyle = '#000'; sc.fillRect(0, 0, cols, rows);
     sc.fillStyle = '#fff';
     sc.textAlign = 'center'; sc.textBaseline = 'middle';
+    const ar = getLang() === 'ar';
+    const name = t('footer.asciiName') || FALLBACK_NAME;
+    const family = ar ? FONTS.ar : FONTS.other;
+    const weight = ar ? 700 : 900;
+    sc.direction = ar ? 'rtl' : 'ltr';
     let fs = rows;
-    sc.font = `900 ${fs}px Arial, Helvetica, sans-serif`;
+    sc.font = `${weight} ${fs}px ${family}`;
     const maxW = cols * 0.92;
-    fs = Math.min(rows * 0.95, fs * maxW / sc.measureText(NAME).width);
-    sc.font = `900 ${fs}px Arial, Helvetica, sans-serif`;
-    sc.fillText(NAME, cols / 2, rows * 0.52);
+    fs = Math.min(rows * 0.95, fs * maxW / sc.measureText(name).width);
+    sc.font = `${weight} ${fs}px ${family}`;
+    sc.fillText(name, cols / 2, rows * (ar ? 0.5 : 0.52));
+    if (ar) {
+      // Arabic strokes are thinner than Latin capitals: thicken them so they survive the low-res sampling
+      sc.strokeStyle = '#fff';
+      sc.lineJoin = 'round';
+      sc.lineWidth = Math.max(1, fs * 0.07);
+      sc.strokeText(name, cols / 2, rows * 0.5);
+    }
     const { data } = sc.getImageData(0, 0, cols, rows);
 
     cells = [];
@@ -116,6 +133,9 @@ export function initFooterAscii() {
     }).observe(host);
   }
   new ResizeObserver(setup).observe(host);
+  // Redraw the name in the new language (and once the Arabic web font is ready)
+  document.addEventListener('langchange', setup);
+  document.fonts?.ready.then(setup);
   // Re-read colours when the theme changes
   new MutationObserver(() => { colors(); render(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
