@@ -7,6 +7,7 @@ import { initI18n, apply, t, getLang } from './i18n.js';
 import { renderAll } from './render.js';
 import { initShuffle } from './shuffle.js';
 import { initFooterAscii } from './footer-ascii.js';
+import { initTrain } from './train.js';
 import { initSendPlane, playSendPlane, resetSendPlane } from './send-plane.js';
 import {
   initReveal, initTyping, initScrollEffects, initScrollSpy, initTilt, initHeroCanvas,
@@ -229,6 +230,7 @@ async function boot() {
   initScrollSpy();
   initTilt();
   initHeroCanvas();
+  initTrain();
 
   document.addEventListener('langchange', () => {
     updateCvLink();

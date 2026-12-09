@@ -1840,3 +1840,81 @@ html[lang="ar"] .sb-txt {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* ==========================================================================
+   LGV Al Boraq — a train crosses this band, its position follows the scroll
+   (driven by assets/js/train.js through the --train-x custom property)
+   ========================================================================== */
+.train-band {
+  --train-w: clamp(560px, 78vw, 1080px);
+  --tr-body: #F4F5F7;
+  --tr-edge: #C9CDD4;
+  --tr-glass: #1C2433;
+  --tr-accent: #B8743A;   /* copper stripe */
+  --tr-skirt: #4B5361;
+  --tr-rail: var(--color-border-strong);
+  position: relative;
+  overflow: hidden;       /* the train enters and leaves off-screen without a scrollbar */
+  padding-block: var(--space-7) var(--space-5);
+}
+[data-theme="dark"] .train-band {
+  --tr-body: #DCE2EA;
+  --tr-edge: #90A1B9;
+  --tr-glass: #0F172B;
+  --tr-skirt: #314158;
+}
+.train-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  margin: 0 auto var(--space-4);
+  padding-inline: var(--space-4);
+  text-align: center;
+  font-size: var(--fs-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.train-name { font-family: var(--font-display); font-weight: 700; color: var(--tr-accent); }
+.train-track { position: relative; height: calc(var(--train-w) * 104 / 1140); }
+.train {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: var(--train-w);
+  height: auto;
+  overflow: visible;
+  transform: translate3d(var(--train-x, -100%), 0, 0);
+  will-change: transform;
+}
+/* Arabic: the page reads right to left, so the train runs that way too */
+[dir="rtl"] .train { transform: translate3d(calc(-1 * var(--train-x, -100%)), 0, 0) scaleX(-1); }
+.train-rail {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--train-w) * -6 / 1140);
+  height: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--tr-rail) 0 18px, transparent 18px 24px), var(--tr-rail);
+  background-size: auto 100%, 100% 1px;
+  background-repeat: repeat-x, no-repeat;
+  background-position: 0 0, 0 100%;
+}
+.tr-body  { fill: var(--tr-body); stroke: var(--tr-edge); stroke-width: 1.2; }
+.tr-glass { fill: var(--tr-glass); }
+.tr-door  { fill: none; stroke: var(--tr-edge); stroke-width: 1.2; }
+.tr-accent { fill: var(--tr-accent); }
+.tr-skirt { fill: var(--tr-skirt); }
+.tr-bogie { fill: var(--tr-skirt); }
+.tr-wheel { fill: var(--tr-glass); }
+.tr-light { fill: #FFE7A3; }
+.tr-panto { fill: none; stroke: var(--tr-skirt); stroke-width: 2; stroke-linecap: round; }
+.tr-speed {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: var(--train-v, 0);   /* streaks show only while the train is moving fast */
+}

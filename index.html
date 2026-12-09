@@ -225,6 +225,55 @@
       </div>
     </section>
 
+    <!-- ============ LGV Al Boraq: the train crosses the band as you scroll ============ -->
+    <div class="train-band" id="train-band" role="img" data-i18n-attr="aria-label:train.alt">
+      <p class="train-caption" aria-hidden="true">
+        <span class="train-name" data-i18n="train.name">LGV Al Boraq</span>
+        <span class="train-route" data-i18n="train.route">Tanger — Casablanca · 320 km/h</span>
+      </p>
+      <div class="train-track" aria-hidden="true">
+        <svg class="train" id="train" viewBox="-140 0 1140 104" focusable="false">
+          <defs>
+            <pattern id="tr-win" x="0" y="0" width="22" height="14" patternUnits="userSpaceOnUse">
+              <rect x="2" y="0" width="18" height="14" rx="3" class="tr-glass"/>
+            </pattern>
+            <g id="tr-power">
+              <!-- power car, nose to the right -->
+              <path class="tr-body" d="M790 88V36q0-6 6-6h84c58 2 104 30 120 54v4z"/>
+              <path class="tr-glass" d="M902 37c32 3 58 16 72 31h-44z"/>
+              <rect class="tr-glass" x="806" y="42" width="70" height="12" rx="3"/>
+              <rect class="tr-accent" x="790" y="74" width="196" height="4"/>
+              <path class="tr-skirt" d="M790 82h200l10 4v2H790z"/>
+              <ellipse class="tr-light" cx="988" cy="78" rx="5" ry="2.4"/>
+              <path class="tr-panto" d="M820 30l14-10h26M834 20l10 10"/>
+              <g class="tr-bogie"><rect x="806" y="88" width="44" height="6" rx="2"/><rect x="922" y="88" width="44" height="6" rx="2"/></g>
+              <g class="tr-wheel"><circle cx="816" cy="95" r="5"/><circle cx="840" cy="95" r="5"/><circle cx="932" cy="95" r="5"/><circle cx="956" cy="95" r="5"/></g>
+            </g>
+            <g id="tr-coach">
+              <!-- double-deck coach, 188 wide, starts at x=0 -->
+              <rect class="tr-body" x="0" y="14" width="188" height="74" rx="9"/>
+              <rect x="10" y="24" width="168" height="14" fill="url(#tr-win)"/>
+              <rect x="10" y="50" width="168" height="14" fill="url(#tr-win)"/>
+              <rect class="tr-door" x="4" y="46" width="12" height="32" rx="2"/>
+              <rect class="tr-accent" x="0" y="74" width="188" height="4"/>
+              <rect class="tr-skirt" x="0" y="82" width="188" height="6"/>
+              <g class="tr-bogie"><rect x="160" y="88" width="40" height="6" rx="2"/></g>
+              <g class="tr-wheel"><circle cx="170" cy="95" r="5"/><circle cx="190" cy="95" r="5"/></g>
+            </g>
+          </defs>
+          <g class="tr-speed">
+            <path d="M-130 30h96M-100 52h84M-120 74h100"/>
+          </g>
+          <use href="#tr-power" transform="translate(1000 0) scale(-1 1)"/>
+          <use href="#tr-coach" x="214"/>
+          <use href="#tr-coach" x="406"/>
+          <use href="#tr-coach" x="598"/>
+          <use href="#tr-power"/>
+        </svg>
+        <span class="train-rail"></span>
+      </div>
+    </div>
+
     <!-- ============ About ============ -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container about-grid">

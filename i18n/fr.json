@@ -40,6 +40,11 @@
     "contact": "Me contacter",
     "photoAlt": "Portrait d'Imane El Gaouz"
   },
+  "train": {
+    "name": "LGV Al Boraq",
+    "route": "Tanger — Casablanca · 320 km/h",
+    "alt": "Le train à grande vitesse marocain Al Boraq traverse la page au fil du défilement"
+  },
   "about": {
     "eyebrow": "À propos",
     "title": "Transformer les données en décisions",

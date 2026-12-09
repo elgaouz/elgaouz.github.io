@@ -40,6 +40,11 @@
     "contact": "Get in touch",
     "photoAlt": "Portrait of Imane El Gaouz"
   },
+  "train": {
+    "name": "Al Boraq HSR",
+    "route": "Tangier — Casablanca · 320 km/h",
+    "alt": "Morocco's Al Boraq high-speed train crossing the page as you scroll"
+  },
   "about": {
     "eyebrow": "About",
     "title": "Turning data into decisions",
