@@ -71,6 +71,20 @@
     "eyebrow": "Career",
     "title": "Professional experience",
     "items": {
+      "oncf": {
+        "role": "Data Scientist · Permanent",
+        "org": "Moroccan National Railways Office (ONCF)",
+        "place": "Rabat, Morocco",
+        "period": "Sep 2026 — Present",
+        "bullets": [
+          "Designed and built end to end a Voice of the Customer platform that centralizes and tracks passenger feedback from satisfaction surveys, mystery shopper visits and Google Play and App Store reviews.",
+          "Data engineering: PostgreSQL star-schema warehouse organized into staging, dwh, app and audit schemas. Python pipelines with cross-channel deduplication. 12 KPIs modeled and tested in dbt, recomputed nightly with Celery.",
+          "Bilingual French-Arabic NLP: pain-point classification with weighted rules, then TF‑IDF n‑grams and k-nearest neighbors with scikit-learn. Handles Darija and typos, and routes low-confidence cases to human review.",
+          "Mystery shopper scoring: scores across 5 channels (stations, trains, call center, app and website) and 208 criteria, with weighting adapted to the dimensions that can be assessed.",
+          "Steering: bilingual React dashboard, recurrence and criticality alerts, corrective action plans and an automated monthly report for the Committee. Data partitioned by entity with RBAC and LDAP, plus an audit log.",
+          "Forecasting: complaint forecasts by train service, including Al Boraq and Al Atlas."
+        ]
+      },
       "maroclear": {
         "role": "Data Engineer Intern",
         "org": "Maroclear",

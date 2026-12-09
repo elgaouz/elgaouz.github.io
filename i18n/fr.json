@@ -71,6 +71,20 @@
     "eyebrow": "Parcours",
     "title": "Expériences professionnelles",
     "items": {
+      "oncf": {
+        "role": "Data Scientist · CDI",
+        "org": "Office National des Chemins de Fer (ONCF)",
+        "place": "Rabat, Maroc",
+        "period": "Sept. 2026 — Aujourd'hui",
+        "bullets": [
+          "Conception et développement de bout en bout d'une plateforme Voix du Client pour centraliser et piloter les retours voyageurs issus des enquêtes de satisfaction, des visites client mystère et des avis Google Play et App Store.",
+          "Data Engineering : entrepôt PostgreSQL en étoile, structuré en schémas staging, dwh, app et audit. Pipelines Python avec dédoublonnage multicanal. Modélisation et tests de 12 KPI sous dbt, recalculés chaque nuit avec Celery.",
+          "NLP bilingue français-arabe : classification des irritants par règles pondérées, puis TF‑IDF n‑grammes et k plus proches voisins avec scikit-learn. Le système traite la darija et les fautes de frappe, et envoie les cas à faible confiance en requalification humaine.",
+          "Scoring client mystère : calcul des scores sur 5 canaux — gares, trains, CRC, application et site web — et 208 critères, avec pondération adaptée aux dimensions évaluables.",
+          "Pilotage : tableau de bord React bilingue, alertes de récurrence et de criticité, plans d'action correctifs et rapport mensuel automatisé pour le Comité. Cloisonnement des données par entité avec RBAC et LDAP, et journal d'audit.",
+          "Prévision : prévision des réclamations par gamme ferroviaire, notamment Al Boraq et Al Atlas."
+        ]
+      },
       "maroclear": {
         "role": "Stagiaire Data Engineer",
         "org": "Maroclear",
